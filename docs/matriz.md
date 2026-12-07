@@ -1,6 +1,8 @@
 # PC-0028 matrix (filled only from receipts)
 
 Values: nativo, configuración, adaptador, no soportado, no probado. Each cell links its receipt.
+Cortex and OpsLevel: «no probado» in every row; cause: no self-serve trial and no sales contact allowed
+(docs/acceso-vendors.md).
 
 | Capability | Port | Cortex | OpsLevel | Evidence |
 |---|---|---|---|---|

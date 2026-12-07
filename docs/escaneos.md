@@ -5,3 +5,4 @@ the full JSON reports stay on the factory in `~/ejecuciones/pc0028-gitleaks/`.
 20261207T202534Z HEAD=6c287ff (pre-rewrite) gitleaks=8.30.1 history+tree clean. Push of main rejected by GitHub: token without workflow scope; branch recibos pushed.
 20261207T202602Z HEAD=bc79198 gitleaks=8.30.1 history+tree clean; reports /home/higini/ejecuciones/pc0028-gitleaks/20261207T202602Z-bc79198-{git,dir}.json
 20261207T211501Z HEAD=9aae4d4 gitleaks=8.30.1 history+tree clean; reports /home/higini/ejecuciones/pc0028-gitleaks/20261207T211501Z-9aae4d4-{git,dir}.json
+20261207T211515Z HEAD=4cf317d gitleaks=8.30.1 history+tree clean; reports /home/higini/ejecuciones/pc0028-gitleaks/20261207T211515Z-4cf317d-{git,dir}.json

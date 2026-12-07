@@ -90,6 +90,7 @@ def main() -> None:
         "revision": review(summary),
         "ejecutor": os.environ.get("PC28_EJECUTOR", "local"),
         "enlace_ejecucion": os.environ.get("PC28_ENLACE_EJECUCION"),
+        "commit": os.environ.get("GITHUB_SHA"),
         "inicio": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "duplicado": False,
     }

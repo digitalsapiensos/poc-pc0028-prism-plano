@@ -7,23 +7,48 @@ on:
       entorno: {required: true, type: string, default: poc}
       combo: {required: true, type: string, default: latest}
       clave: {required: true, type: string, description: idempotency key}
+      simular_fallo: {required: false, type: string, default: "", description: "permiso | cuota (simulated, labelled)"}
       port_run_id: {required: false, type: string}
+permissions:
+  contents: write
 concurrency:
   group: ${{ inputs.encargo }}-${{ inputs.clave }}
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: recibos, path: recibos}
       - run: python3 -m unittest tests.test_ejecutar
       - name: run combo
         env:
           PC28_EJECUTOR: github-actions
           PC28_ENLACE_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: >
-          python3 -I runner/ejecutar.py --encargo "${{ inputs.encargo }}" --cuenta "${{ inputs.cuenta }}"
-          --entorno "${{ inputs.entorno }}" --combo "${{ inputs.combo }}" --clave "${{ inputs.clave }}"
-          | tee recibo.json
+          PC28_SIMULAR_FALLO: ${{ inputs.simular_fallo }}
+          ENCARGO: ${{ inputs.encargo }}
+          CUENTA: ${{ inputs.cuenta }}
+          ENTORNO: ${{ inputs.entorno }}
+          COMBO: ${{ inputs.combo }}
+          CLAVE: ${{ inputs.clave }}
+        run: |
+          python3 -I runner/ejecutar.py --encargo "$ENCARGO" --cuenta "$CUENTA" --entorno "$ENTORNO" \
+            --combo "$COMBO" --clave "$CLAVE" > recibo.json
+          cat recibo.json
+      - name: store receipt on the recibos branch (skipped for duplicates)
+        env:
+          MSG: "receipt: ${{ inputs.encargo }} ${{ inputs.clave }} run ${{ github.run_id }}"
+        run: |
+          python3 -I -c 'import json,sys; sys.exit(0 if not json.load(open("recibo.json"))["duplicado"] else 1)' || { echo "duplicate: nothing stored"; exit 0; }
+          cd recibos
+          git config user.name "pc0028-runner"
+          git config user.email "pc0028-runner@users.noreply.github.com"
+          git add -A
+          git commit -qm "$MSG"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin recibos && git push -q origin HEAD:recibos && exit 0; sleep $((i*3)); done
+          exit 1
       - uses: actions/upload-artifact@v4
-        with: {name: recibo, path: recibo.json}
+        if: always()
+        with: {name: recibo, path: recibo.json, if-no-files-found: ignore}

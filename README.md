@@ -10,6 +10,10 @@ Synthetic data only: no client data, no secrets.
   `PC28_SIMULAR_FALLO=permiso|cuota` forces a failure labelled `"simulado": true` (exit 77 or 75).
 - `.github/workflows/ejecutar.yml` is the cloud runner a portal self-service action dispatches.
 - Plan and evidence: `odd/tasks/pc0028.md`.
+- The workflow stores each new receipt on the `recibos` branch. A repeated request (same encargo and key)
+  finds it there and stores nothing (`"duplicado": true`).
+- Every push goes through `scripts/push-seguro.sh`: gitleaks over the full history and the working tree,
+  no push on any finding. Scan log in `docs/escaneos.md`.
 
 ```
 python3 -I runner/ejecutar.py --encargo ENC-1 --cuenta codex-cloud-a --entorno poc --combo latest --clave k1

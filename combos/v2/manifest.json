@@ -1,0 +1,6 @@
+{
+  "combo": "resumen-revisado",
+  "version": "v2",
+  "agentes": {"autor": "v2", "revisor": "v1"},
+  "skills": {"resumir-fuente": "v2", "revisar-citas": "v1"}
+}

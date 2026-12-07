@@ -1,0 +1,14 @@
+{
+  "identifier": "pc28_encargo",
+  "title": "Encargo",
+  "schema": {
+    "properties": {
+      "origen": {
+        "type": "string",
+        "title": "Origin (thread or message id)"
+      }
+    },
+    "required": []
+  },
+  "relations": {}
+}

@@ -1,0 +1,23 @@
+{
+  "identifier": "pc28_combo_version",
+  "title": "Combo version",
+  "schema": {
+    "properties": {
+      "combo": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      },
+      "manifiesto": {
+        "type": "object",
+        "title": "Pinned agent and skill versions"
+      }
+    },
+    "required": [
+      "combo",
+      "version"
+    ]
+  },
+  "relations": {}
+}

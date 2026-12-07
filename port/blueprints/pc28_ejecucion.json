@@ -1,0 +1,74 @@
+{
+  "identifier": "pc28_ejecucion",
+  "title": "Run",
+  "schema": {
+    "properties": {
+      "estado": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "duplicado",
+          "fallo_permiso",
+          "fallo_cuota",
+          "error"
+        ]
+      },
+      "simulado": {
+        "type": "boolean",
+        "title": "Failure was simulated"
+      },
+      "combo_pedido": {
+        "type": "string",
+        "title": "Requested (latest or vN)"
+      },
+      "cargado": {
+        "type": "object",
+        "title": "Loaded files: version and sha256"
+      },
+      "revision": {
+        "type": "string"
+      },
+      "ejecutor": {
+        "type": "string"
+      },
+      "enlace_ejecucion": {
+        "type": "string",
+        "format": "url"
+      },
+      "commit": {
+        "type": "string"
+      },
+      "inicio": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": []
+  },
+  "relations": {
+    "encargo": {
+      "title": "Encargo",
+      "target": "pc28_encargo",
+      "required": true,
+      "many": false
+    },
+    "cuenta": {
+      "title": "Account",
+      "target": "pc28_cuenta",
+      "required": true,
+      "many": false
+    },
+    "entorno": {
+      "title": "Environment",
+      "target": "pc28_entorno",
+      "required": true,
+      "many": false
+    },
+    "combo_version": {
+      "title": "Combo version loaded",
+      "target": "pc28_combo_version",
+      "required": false,
+      "many": false
+    }
+  }
+}

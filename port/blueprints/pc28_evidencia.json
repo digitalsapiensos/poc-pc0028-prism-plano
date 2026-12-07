@@ -1,0 +1,33 @@
+{
+  "identifier": "pc28_evidencia",
+  "title": "Evidence",
+  "schema": {
+    "properties": {
+      "tipo": {
+        "type": "string",
+        "enum": [
+          "recibo",
+          "revision",
+          "escaneo",
+          "log"
+        ]
+      },
+      "enlace": {
+        "type": "string",
+        "format": "url"
+      },
+      "sha256": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "relations": {
+    "ejecucion": {
+      "title": "Run",
+      "target": "pc28_ejecucion",
+      "required": true,
+      "many": false
+    }
+  }
+}

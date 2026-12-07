@@ -1,0 +1,18 @@
+{
+  "identifier": "pc28_cuenta",
+  "title": "Account (alias)",
+  "schema": {
+    "properties": {
+      "proveedor": {
+        "type": "string",
+        "title": "Provider"
+      },
+      "nota": {
+        "type": "string",
+        "title": "Note, never a secret"
+      }
+    },
+    "required": []
+  },
+  "relations": {}
+}

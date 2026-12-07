@@ -49,6 +49,14 @@ jobs:
           git commit -qm "$MSG"
           for i in 1 2 3 4 5; do git pull -q --rebase origin recibos && git push -q origin HEAD:recibos && exit 0; sleep $((i*3)); done
           exit 1
+      - name: write the run into the Port catalog (only when Port credentials are configured)
+        env:
+          PORT_CLIENT_ID: ${{ secrets.PORT_CLIENT_ID }}
+          PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
+          PORT_API_URL: ${{ vars.PORT_API_URL || 'https://api.getport.io' }}
+        run: |
+          if [ -z "$PORT_CLIENT_ID" ]; then echo "no Port credentials: catalog step skipped"; exit 0; fi
+          python3 -I port/adaptador.py recibo.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: recibo, path: recibo.json, if-no-files-found: ignore}

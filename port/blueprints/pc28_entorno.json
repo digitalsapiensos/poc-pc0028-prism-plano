@@ -1,0 +1,18 @@
+{
+  "identifier": "pc28_entorno",
+  "title": "Environment",
+  "schema": {
+    "properties": {
+      "tipo": {
+        "type": "string",
+        "enum": [
+          "poc",
+          "local",
+          "cloud"
+        ]
+      }
+    },
+    "required": []
+  },
+  "relations": {}
+}

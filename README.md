@@ -8,7 +8,8 @@ Synthetic data only: no client data, no secrets.
 - `runner/ejecutar.py` runs the combo once and writes a receipt with the sha256 of every file it loaded.
   Same `--encargo` and `--clave` returns the existing receipt (`"duplicado": true`) instead of running again.
   `PC28_SIMULAR_FALLO=permiso|cuota` forces a failure labelled `"simulado": true` (exit 77 or 75).
-- `.github/workflows/ejecutar.yml` is the cloud runner a portal self-service action dispatches.
+- `ci/ejecutar.yml` is the cloud runner a portal self-service action dispatches. It goes live once it is
+  copied to `.github/workflows/`; the token on the factory lacks the `workflow` scope, so that step is pending.
 - Plan and evidence: `odd/tasks/pc0028.md`.
 - The workflow stores each new receipt on the `recibos` branch. A repeated request (same encargo and key)
   finds it there and stores nothing (`"duplicado": true`).

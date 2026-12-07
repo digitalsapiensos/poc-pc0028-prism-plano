@@ -2,3 +2,4 @@
 
 Each line: UTC time, HEAD scanned, gitleaks version, result. A line is added in the commit after its scan;
 the full JSON reports stay on the factory in `~/ejecuciones/pc0028-gitleaks/`.
+20261207T202534Z HEAD=6c287ff (pre-rewrite) gitleaks=8.30.1 history+tree clean. Push of main rejected by GitHub: token without workflow scope; branch recibos pushed.

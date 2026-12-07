@@ -1,0 +1,5 @@
+id: fuente-001
+Port is an internal developer portal built on a catalog of blueprints and entities.
+Self-service actions can trigger external runners such as GitHub Actions.
+Each run can report logs and status back to the catalog.
+This text is synthetic test data for PC-0028.

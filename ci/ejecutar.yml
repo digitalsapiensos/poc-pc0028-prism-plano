@@ -1,0 +1,29 @@
+name: ejecutar-combo
+on:
+  workflow_dispatch:
+    inputs:
+      encargo: {required: true, type: string}
+      cuenta: {required: true, type: string, description: account alias}
+      entorno: {required: true, type: string, default: poc}
+      combo: {required: true, type: string, default: latest}
+      clave: {required: true, type: string, description: idempotency key}
+      port_run_id: {required: false, type: string}
+concurrency:
+  group: ${{ inputs.encargo }}-${{ inputs.clave }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest tests.test_ejecutar
+      - name: run combo
+        env:
+          PC28_EJECUTOR: github-actions
+          PC28_ENLACE_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          python3 -I runner/ejecutar.py --encargo "${{ inputs.encargo }}" --cuenta "${{ inputs.cuenta }}"
+          --entorno "${{ inputs.entorno }}" --combo "${{ inputs.combo }}" --clave "${{ inputs.clave }}"
+          | tee recibo.json
+      - uses: actions/upload-artifact@v4
+        with: {name: recibo, path: recibo.json}

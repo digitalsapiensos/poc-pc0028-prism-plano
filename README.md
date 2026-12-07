@@ -1,0 +1,17 @@
+# PC-0028: Prism control-plane PoC (synthetic)
+
+Isolated test fixture for comparing Port, Cortex and OpsLevel as a control plane for Prism.
+Synthetic data only: no client data, no secrets.
+
+- `agentes/` author and reviewer, `skills/` two skills, versioned by folder (`v1`, `v2`...).
+- `combos/vN/manifest.json` pins the agent and skill versions of a combo.
+- `runner/ejecutar.py` runs the combo once and writes a receipt with the sha256 of every file it loaded.
+  Same `--encargo` and `--clave` returns the existing receipt (`"duplicado": true`) instead of running again.
+  `PC28_SIMULAR_FALLO=permiso|cuota` forces a failure labelled `"simulado": true` (exit 77 or 75).
+- `.github/workflows/ejecutar.yml` is the cloud runner a portal self-service action dispatches.
+- Plan and evidence: `odd/tasks/pc0028.md`.
+
+```
+python3 -I runner/ejecutar.py --encargo ENC-1 --cuenta codex-cloud-a --entorno poc --combo latest --clave k1
+python3 -m unittest tests.test_ejecutar
+```

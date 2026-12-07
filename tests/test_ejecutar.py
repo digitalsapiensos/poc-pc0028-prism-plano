@@ -27,8 +27,10 @@ BASE = ["--encargo", "ENC-1", "--cuenta", "codex-cloud-a", "--entorno", "poc", "
 class EjecutarTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        for d in ("agentes", "skills", "combos", "datos"):
-            shutil.copytree(REPO / d, self.tmp / d)
+        # Start every test from the v1 state only, whatever versions the repo has published since.
+        shutil.copytree(REPO / "datos", self.tmp / "datos")
+        for v1 in [REPO / "combos/v1", *REPO.glob("agentes/*/v1"), *REPO.glob("skills/*/v1")]:
+            shutil.copytree(v1, self.tmp / v1.relative_to(REPO))
 
     def tearDown(self):
         shutil.rmtree(self.tmp)

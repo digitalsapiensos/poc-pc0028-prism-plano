@@ -1,0 +1,38 @@
+{
+ "ejecucion": "124adc9b5fd36720",
+ "encargo": "canario-fable-20261211",
+ "cuenta": "alias-piloto",
+ "entorno": "poc",
+ "combo": "resumen-revisado",
+ "combo_pedido": "latest",
+ "combo_version": "v2",
+ "cargado": {
+  "agentes/autor": {
+   "version": "v2",
+   "sha256": "c4fad72706f1b3cfb89e770a8fbf9d1080e09d1217d4f2961e96b15edd81f6a9"
+  },
+  "agentes/revisor": {
+   "version": "v1",
+   "sha256": "b57f0c299926f052a84769a50e1e238a024b94f481029b14dc2397f47c184f7a"
+  },
+  "skills/resumir-fuente": {
+   "version": "v2",
+   "sha256": "aba823078610ad9b808d5efb2611e4e5a5177b7be0e93fb55c1f89d75bc06c57"
+  },
+  "skills/revisar-citas": {
+   "version": "v1",
+   "sha256": "e5debf2f5f722917960591f586332cede792e473f82ccf0fd4e447e64f56e326"
+  }
+ },
+ "resumen": [
+  "Port is an internal developer portal built on a catalog of blueprints and entities. [source:fuente-001]",
+  "Self-service actions can trigger external runners such as GitHub Actions. [source:fuente-001]",
+  "Each run can report logs and status back to the catalog. [source:fuente-001]"
+ ],
+ "revision": "approved",
+ "ejecutor": "github-actions",
+ "enlace_ejecucion": "https://github.com/digitalsapiensos/poc-pc0028-prism-plano/actions/runs/48675890265",
+ "commit": "6725d651b0a68961e090b1aa3c9aae87920c5c3b",
+ "inicio": "2026-12-10T23:48:46.909765+00:00",
+ "duplicado": false
+}

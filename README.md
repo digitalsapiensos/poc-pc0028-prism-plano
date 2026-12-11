@@ -3,6 +3,7 @@
 Isolated test fixture for comparing Port, Cortex and OpsLevel as a control plane for Prism.
 Synthetic data only: no client data, no secrets.
 
+- `AGENTS.md` is the contract every agent follows here, and asks each pull request for a proof that it was loaded.
 - `agentes/` author and reviewer, `skills/` two skills, versioned by folder (`v1`, `v2`...).
 - `combos/vN/manifest.json` pins the agent and skill versions of a combo.
 - `runner/ejecutar.py` runs the combo once and writes a receipt with the sha256 of every file it loaded.

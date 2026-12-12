@@ -3,6 +3,7 @@
 The receipt id derives from (encargo, clave), so repeating a request with the same key returns the
 existing receipt instead of creating a second run. Exit codes: 0 ok, 2 bad input, 75 quota, 77 permission.
 PC28_SIMULAR_FALLO=permiso|cuota forces a failure that is labelled as simulated in its error output.
+--listar prints the available combos and their pinned versions as JSON and runs nothing.
 """
 import argparse
 import datetime
@@ -21,9 +22,23 @@ def fail(code: int, payload) -> None:
     sys.exit(code)
 
 
+def combo_versions(repo: Path) -> list[str]:
+    return sorted((p.name for p in (repo / "combos").iterdir() if re.fullmatch(r"v\d+", p.name)),
+                  key=lambda v: int(v[1:]))
+
+
+def list_combos(repo: Path) -> list[dict]:
+    combos = []
+    for version in combo_versions(repo):
+        path = repo / "combos" / version / "manifest.json"
+        if path.is_file():
+            m = json.loads(path.read_text())
+            combos.append({k: m[k] for k in ("combo", "version", "agentes", "skills")})
+    return combos
+
+
 def resolve_combo(repo: Path, wanted: str) -> dict:
-    versions = sorted((p.name for p in (repo / "combos").iterdir() if re.fullmatch(r"v\d+", p.name)),
-                      key=lambda v: int(v[1:]))
+    versions = combo_versions(repo)
     version = versions[-1] if wanted == "latest" and versions else wanted
     path = repo / "combos" / version / "manifest.json"
     if not path.is_file():
@@ -54,14 +69,23 @@ def review(summary: list[str]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--encargo", required=True)
-    ap.add_argument("--cuenta", required=True, help="account alias, never the account itself")
-    ap.add_argument("--entorno", required=True)
+    ap.add_argument("--listar", action="store_true", help="print the available combos as JSON and exit")
+    ap.add_argument("--encargo")
+    ap.add_argument("--cuenta", help="account alias, never the account itself")
+    ap.add_argument("--entorno")
     ap.add_argument("--combo", default="latest", help="combo version (v1, v2...) or latest")
-    ap.add_argument("--clave", required=True, help="idempotency key of the request")
+    ap.add_argument("--clave", help="idempotency key of the request")
     ap.add_argument("--fuente", default="datos/fuente-001.txt")
     a = ap.parse_args()
     repo = Path(a.repo)
+
+    if a.listar:
+        print(json.dumps(list_combos(repo), ensure_ascii=False))
+        return
+    # Required only for a run, so they are checked here instead of with required=True.
+    missing = [f"--{n}" for n in ("encargo", "cuenta", "entorno", "clave") if getattr(a, n) is None]
+    if missing:
+        ap.error(f"the following arguments are required: {', '.join(missing)}")
 
     fallo = os.environ.get("PC28_SIMULAR_FALLO")
     if fallo in FALLOS:

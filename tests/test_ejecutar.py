@@ -92,6 +92,26 @@ class EjecutarTest(unittest.TestCase):
             self.assertEqual(json.loads(err), {"error": fallo, "simulado": True})
         self.assertEqual(self.recibos(), [])
 
+    def test_listar_prints_combos_and_versions_without_running(self):
+        self.publicar_v2()
+        code, out, err = run(self.tmp, "--listar", env={"PC28_SIMULAR_FALLO": "permiso"})
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out), [
+            {"combo": "resumen-revisado", "version": "v1",
+             "agentes": {"autor": "v1", "revisor": "v1"},
+             "skills": {"resumir-fuente": "v1", "revisar-citas": "v1"}},
+            {"combo": "resumen-revisado", "version": "v2",
+             "agentes": {"autor": "v2", "revisor": "v1"},
+             "skills": {"resumir-fuente": "v2", "revisar-citas": "v1"}},
+        ])
+        self.assertEqual(self.recibos(), [])
+
+    def test_run_without_listar_still_requires_its_arguments(self):
+        code, out, err = run(self.tmp, "--encargo", "ENC-1")
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("--cuenta", err)
+        self.assertEqual(self.recibos(), [])
+
     def test_unknown_combo_version_fails_without_receipt(self):
         code, out, err = run(self.tmp, *BASE, "--combo", "v9")
         self.assertEqual((code, out), (2, ""))

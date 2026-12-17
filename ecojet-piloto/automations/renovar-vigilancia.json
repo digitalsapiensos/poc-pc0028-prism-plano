@@ -1,0 +1,44 @@
+{
+  "identifier": "renovar_vigilancia",
+  "title": "Renovar la vigilancia con actividad de Factory",
+  "description": "Each time the synced Factory session changes updatedAt, push the step watch to now + 30 min.",
+  "_inferido": [
+    "search-rule identifier in UPSERT_ENTITY",
+    "Factory sends no webhooks: activity is seen only after a resync",
+    "if search identifiers are not accepted, fallback: port/adaptador.py polls and patches (counts as adaptador)"
+  ],
+  "trigger": {
+    "type": "automation",
+    "event": {
+      "type": "ENTITY_UPDATED",
+      "blueprintIdentifier": "factory_session"
+    },
+    "condition": {
+      "type": "JQ",
+      "expressions": [
+        ".diff.after.properties.updatedAt != .diff.before.properties.updatedAt"
+      ],
+      "combinator": "and"
+    }
+  },
+  "invocationMethod": {
+    "type": "UPSERT_ENTITY",
+    "blueprintIdentifier": "pilot_step",
+    "mapping": {
+      "identifier": {
+        "combinator": "and",
+        "rules": [
+          {
+            "property": "sesion_factory_id",
+            "operator": "=",
+            "value": "{{ .event.context.entityIdentifier }}"
+          }
+        ]
+      },
+      "properties": {
+        "vigilancia_vence": "{{ (now + 1800) | todate }}"
+      }
+    }
+  },
+  "publish": false
+}

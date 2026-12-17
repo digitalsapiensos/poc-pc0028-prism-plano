@@ -1,0 +1,57 @@
+{
+  "identifier": "pilot_lanzar_ronda_droid",
+  "title": "Lanzar ronda con el Droid",
+  "icon": "Rocket",
+  "description": "Starts a Factory cloud Droid session on genaisapiens/Ecojet (repo given by the Factory environment) with the brief and its sha256.",
+  "_inferido": [
+    "blueprintIdentifier and required placement in trigger",
+    "Port secrets resolve inside the webhook body"
+  ],
+  "trigger": {
+    "type": "self-service",
+    "operation": "DAY-2",
+    "blueprintIdentifier": "pilot_step",
+    "userInputs": {
+      "properties": {
+        "encargo": {
+          "title": "Encargo",
+          "type": "string",
+          "format": "multi-line"
+        },
+        "encargo_sha256": {
+          "title": "sha256 del encargo",
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "modelo": {
+          "title": "Modelo (opcional)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "encargo",
+        "encargo_sha256"
+      ]
+    }
+  },
+  "invocationMethod": {
+    "type": "WEBHOOK",
+    "url": "https://api.factory.ai/api/v0/droid/execute",
+    "agent": false,
+    "synchronized": true,
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {{ .secrets.FACTORY_API_KEY }}",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "prompt": "Paso del piloto: {{ .entity.identifier }}\nencargo_sha256: {{ .inputs.encargo_sha256 }}\n\n{{ .inputs.encargo }}",
+      "target": {
+        "kind": "environment",
+        "environmentId": "{{ .secrets.FACTORY_ECOJET_ENVIRONMENT_ID }}"
+      },
+      "model": "{{ .inputs.modelo }}"
+    }
+  },
+  "publish": false
+}

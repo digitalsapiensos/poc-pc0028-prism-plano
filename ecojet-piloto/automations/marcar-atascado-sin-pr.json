@@ -1,0 +1,46 @@
+{
+  "identifier": "marcar_atascado_sin_pr",
+  "title": "Marcar atascado si la sesión termina sin PR",
+  "description": "Session became idle with completedAt set and the linked step has no PR.",
+  "_inferido": [
+    "search-rule identifier in UPSERT_ENTITY",
+    "the no-PR check is not possible in the condition (the step is not in the event): the upsert must be skipped when pr is set; until proven, the PMO notice says 'comprobar PR'"
+  ],
+  "trigger": {
+    "type": "automation",
+    "event": {
+      "type": "ENTITY_UPDATED",
+      "blueprintIdentifier": "factory_session"
+    },
+    "condition": {
+      "type": "JQ",
+      "expressions": [
+        ".diff.after.properties.status == \"idle\"",
+        ".diff.before.properties.status != \"idle\"",
+        ".diff.after.properties.completedAt != null"
+      ],
+      "combinator": "and"
+    }
+  },
+  "invocationMethod": {
+    "type": "UPSERT_ENTITY",
+    "blueprintIdentifier": "pilot_step",
+    "mapping": {
+      "identifier": {
+        "combinator": "and",
+        "rules": [
+          {
+            "property": "sesion_factory_id",
+            "operator": "=",
+            "value": "{{ .event.context.entityIdentifier }}"
+          }
+        ]
+      },
+      "properties": {
+        "estado": "atascado",
+        "estado_previo": "sesión terminada sin PR"
+      }
+    }
+  },
+  "publish": false
+}

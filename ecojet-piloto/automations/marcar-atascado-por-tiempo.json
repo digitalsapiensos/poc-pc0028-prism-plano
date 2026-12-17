@@ -1,0 +1,35 @@
+{
+  "identifier": "marcar_atascado_por_tiempo",
+  "title": "Marcar atascado al vencer la vigilancia",
+  "description": "Timer expired while the step was active: mark it atascado.",
+  "_inferido": [
+    "UPSERT_ENTITY mapping shape",
+    "event.diff available in the mapping template"
+  ],
+  "trigger": {
+    "type": "automation",
+    "event": {
+      "type": "TIMER_PROPERTY_EXPIRED",
+      "blueprintIdentifier": "pilot_step"
+    },
+    "condition": {
+      "type": "JQ",
+      "expressions": [
+        ".diff.after.properties.estado | IN(\"escribiendo\", \"RED\", \"en revisión\")"
+      ],
+      "combinator": "and"
+    }
+  },
+  "invocationMethod": {
+    "type": "UPSERT_ENTITY",
+    "blueprintIdentifier": "pilot_step",
+    "mapping": {
+      "identifier": "{{ .event.context.entityIdentifier }}",
+      "properties": {
+        "estado": "atascado",
+        "estado_previo": "{{ .event.diff.after.properties.estado }}"
+      }
+    }
+  },
+  "publish": false
+}

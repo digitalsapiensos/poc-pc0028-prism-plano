@@ -1,0 +1,39 @@
+{
+  "identifier": "avisar_pmo",
+  "title": "Avisar al Ecojet PMO en #10",
+  "description": "When a step changes to atascado, comment on ecojet-team#10.",
+  "_inferido": [
+    "Port secrets resolve inside headers"
+  ],
+  "trigger": {
+    "type": "automation",
+    "event": {
+      "type": "ENTITY_UPDATED",
+      "blueprintIdentifier": "pilot_step"
+    },
+    "condition": {
+      "type": "JQ",
+      "expressions": [
+        ".diff.after.properties.estado == \"atascado\"",
+        ".diff.before.properties.estado != \"atascado\""
+      ],
+      "combinator": "and"
+    }
+  },
+  "invocationMethod": {
+    "type": "WEBHOOK",
+    "url": "https://api.github.com/repos/genaisapiens/ecojet-team/issues/10/comments",
+    "agent": false,
+    "synchronized": true,
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {{ .secrets.GITHUB_ECOJET_TEAM_ISSUES }}",
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2026-03-10"
+    },
+    "body": {
+      "body": "**Port: paso `{{ .event.context.entityIdentifier }}` atascado.** Antes: {{ .event.diff.after.properties.estado_previo }}. Sesión de Factory: {{ .event.diff.after.properties.sesion_factory_url }}. PR: {{ .event.diff.after.properties.pr }}. Comprobar PR si la causa es «sesión terminada sin PR».\n\nAviso automático de Port (piloto #28). Actúa el Ecojet PMO."
+    }
+  },
+  "publish": false
+}

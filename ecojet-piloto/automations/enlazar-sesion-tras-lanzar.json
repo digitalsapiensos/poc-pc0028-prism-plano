@@ -1,0 +1,43 @@
+{
+  "identifier": "enlazar_sesion_tras_lanzar",
+  "title": "Enlazar la sesión de Factory al paso",
+  "description": "After the launch run succeeds, link the session, set escribiendo and arm the 30-min watch.",
+  "_inferido": [
+    "UPSERT_ENTITY mapping shape",
+    "run fields .response, .entity and .properties in RUN_UPDATED diff",
+    "jq now/todate in templates",
+    "rondas cannot be incremented here: the PMO or the adapter does it"
+  ],
+  "trigger": {
+    "type": "automation",
+    "event": {
+      "type": "RUN_UPDATED",
+      "actionIdentifier": "pilot_lanzar_ronda_droid"
+    },
+    "condition": {
+      "type": "JQ",
+      "expressions": [
+        ".diff.after.status == \"SUCCESS\"",
+        ".diff.after.response.sessionId != null"
+      ],
+      "combinator": "and"
+    }
+  },
+  "invocationMethod": {
+    "type": "UPSERT_ENTITY",
+    "blueprintIdentifier": "pilot_step",
+    "mapping": {
+      "identifier": "{{ .event.diff.after.entity.identifier }}",
+      "properties": {
+        "estado": "escribiendo",
+        "sesion_factory_id": "{{ .event.diff.after.response.sessionId }}",
+        "encargo_sha256": "{{ .event.diff.after.properties.encargo_sha256 }}",
+        "vigilancia_vence": "{{ (now + 1800) | todate }}"
+      },
+      "relations": {
+        "sesion_factory": "{{ .event.diff.after.response.sessionId }}"
+      }
+    }
+  },
+  "publish": false
+}

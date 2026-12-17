@@ -1,0 +1,91 @@
+{
+  "_nota": "Delta, not a replacement. On first read of the real pilot_step keep every existing property, enum value and relation; add only what is missing. Renaming or removing is forbidden.",
+  "identifier": "pilot_step",
+  "schema": {
+    "properties": {
+      "estado": {
+        "title": "Estado",
+        "type": "string",
+        "enum": [
+          "pendiente",
+          "escribiendo",
+          "RED",
+          "en revisión",
+          "fusionado",
+          "en producción",
+          "atascado"
+        ]
+      },
+      "dueno": {
+        "title": "Dueño",
+        "type": "string"
+      },
+      "pr": {
+        "title": "PR",
+        "type": "string",
+        "format": "url"
+      },
+      "cabeza": {
+        "title": "Cabeza exacta (sha)",
+        "type": "string"
+      },
+      "encargo_sha256": {
+        "title": "sha256 del encargo",
+        "type": "string"
+      },
+      "sesion_factory_id": {
+        "title": "Sesión de Factory (id)",
+        "type": "string"
+      },
+      "sesion_factory_url": {
+        "title": "Sesión de Factory (enlace)",
+        "type": "string",
+        "format": "url"
+      },
+      "evidencias": {
+        "title": "Evidencias",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "url"
+        }
+      },
+      "vigilancia_vence": {
+        "title": "Vigilancia vence",
+        "type": "string",
+        "format": "timer"
+      },
+      "estado_previo": {
+        "title": "Estado antes del atasco",
+        "type": "string"
+      },
+      "primera_evidencia_en": {
+        "title": "Primera evidencia",
+        "type": "string",
+        "format": "date-time"
+      },
+      "recuperado_en": {
+        "title": "Recuperado tras fallo",
+        "type": "string",
+        "format": "date-time"
+      },
+      "rondas": {
+        "title": "Rondas",
+        "type": "number"
+      },
+      "creditos_factory": {
+        "title": "Créditos de Factory",
+        "type": "number"
+      }
+    },
+    "required": []
+  },
+  "relations": {
+    "sesion_factory": {
+      "title": "Sesión de Factory",
+      "target": "factory_session",
+      "required": false,
+      "many": false
+    }
+  }
+}

@@ -80,6 +80,15 @@ y, si falla, se anota como fallo de la predicción.
    `estado: en curso` y `vigilancia_vence` a ahora + 2 minutos. Pasa si en menos de 5 minutos el paso queda
    `atascado` y aparece el aviso en #10. Al terminar se borra solo esa entidad de prueba.
 
+### Cómo se repite la S6 cuando existan las automatizaciones (kimi-cuentas#36)
+
+1. Comprobar que `marcar_atascado_por_tiempo` está **activada** solo con el sí del PMO; si sigue desactivada, el
+   resultado esperado es el mismo de L5 (vence el temporizador y el estado no cambia).
+2. `python3 -I ecojet-piloto/s6.py --armar 2` y anotar `desde`.
+3. A los 3 minutos, `python3 -I ecojet-piloto/s6.py --observar <desde>`: pasa en Port si hay `TIMER_EXPIRED`
+   después de `desde`, `estado: atascado` y `estado_previo: en curso`.
+4. El aviso en ecojet-team#10 se comprueba aparte: depende de la clave de GitHub, que sigue sin autorizar.
+
 ## Riesgos abiertos
 
 - Port marca acciones y automatizaciones como componentes antiguos y recomienda workflows. Su lanzador nativo de

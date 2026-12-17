@@ -1,7 +1,7 @@
 {
   "identifier": "enlazar_sesion_tras_lanzar",
   "title": "Enlazar la sesión de Factory al paso",
-  "description": "After the launch run succeeds, link the session, set escribiendo and arm the 30-min watch.",
+  "description": "After the launch run succeeds, link the session, set «en curso» and arm the 30-min watch.",
   "_inferido": [
     "UPSERT_ENTITY mapping shape",
     "run fields .response, .entity and .properties in RUN_UPDATED diff",
@@ -29,7 +29,7 @@
     "mapping": {
       "identifier": "{{ .event.diff.after.entity.identifier }}",
       "properties": {
-        "estado": "escribiendo",
+        "estado": "en curso",
         "sesion_factory_id": "{{ .event.diff.after.response.sessionId }}",
         "encargo_sha256": "{{ .event.diff.after.properties.encargo_sha256 }}",
         "vigilancia_vence": "{{ (now + 1800) | todate }}"

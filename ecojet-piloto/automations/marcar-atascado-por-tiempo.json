@@ -15,7 +15,7 @@
     "condition": {
       "type": "JQ",
       "expressions": [
-        ".diff.after.properties.estado | IN(\"escribiendo\", \"RED\", \"en revisión\")"
+        ".diff.after.properties.estado | IN(\"en curso\", \"RED\", \"en revisión\")"
       ],
       "combinator": "and"
     }

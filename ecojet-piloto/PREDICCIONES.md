@@ -10,6 +10,8 @@ y, si falla, se anota como fallo de la predicción.
 
 ## blueprints/pilot_step.delta.json
 
+*Ajuste del 17-dic, antes de aplicar:* el `pilot_step` real ya tenía `estado` con [bloqueado, en curso, en revisión, fusionado, desplegado, aceptado], `pr`, `head_sha` y `evidencia`. Se conservan y solo se añaden `pendiente`, `RED` y `atascado` al estado; «escribiendo» pasa a ser «en curso» y «en producción», «desplegado». La predicción de abajo no cambia.
+
 - **Predicción:** al leer el `pilot_step` real, le faltan casi todas estas propiedades. Tras añadirlas, las seis
   entidades actuales siguen igual, con las propiedades nuevas vacías, y el estado `atascado` aparece en el
   selector de estado.
@@ -30,7 +32,7 @@ y, si falla, se anota como fallo de la predicción.
 
 ## automations/enlazar-sesion-tras-lanzar.json
 
-- **Predicción:** el run anterior pone el paso en `escribiendo`, con `sesion_factory_id` y `vigilancia_vence`
+- **Predicción:** el run anterior pone el paso en `en curso`, con `sesion_factory_id` y `vigilancia_vence`
   a unos 30 minutos. Riesgo principal: que el mapeo no acepte `now | todate` o que la respuesta del run no esté
   en el evento.
 - **Observable:** cambio en el registro de cambios de la entidad con esos tres campos.
@@ -71,11 +73,11 @@ y, si falla, se anota como fallo de la predicción.
 ## Prueba de uso (S6)
 
 1. **Ronda real:** la ronda 4 de Ecojet#760 se lanza desde la acción, sobre el paso de #323 que corresponda.
-   Pasa si en Port se ven la sesión de Factory, el estado `escribiendo` y después el estado real al terminar
+   Pasa si en Port se ven la sesión de Factory, el estado `en curso` y después el estado real al terminar
    (PR, cabeza y evidencias puestas por el PMO o por el emisor). Falla si hace falta salir de Port para saber en
    qué estado está.
 2. **Atasco provocado:** solo sobre un paso de prueba, `ecojet-piloto-prueba-atasco`, nunca sobre uno real. Se pone
-   `estado: escribiendo` y `vigilancia_vence` a ahora + 2 minutos. Pasa si en menos de 5 minutos el paso queda
+   `estado: en curso` y `vigilancia_vence` a ahora + 2 minutos. Pasa si en menos de 5 minutos el paso queda
    `atascado` y aparece el aviso en #10. Al terminar se borra solo esa entidad de prueba.
 
 ## Riesgos abiertos

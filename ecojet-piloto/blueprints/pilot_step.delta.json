@@ -1,32 +1,17 @@
 {
-  "_nota": "Delta, not a replacement. On first read of the real pilot_step keep every existing property, enum value and relation; add only what is missing. Renaming or removing is forbidden.",
+  "_nota": "Delta reconciled with the real pilot_step read on 17-dic (backup outside git). Existing estado enum [bloqueado, en curso, en revisión, fusionado, desplegado, aceptado] is kept; only pendiente, RED and atascado are added. Mapping from the scope wording: escribiendo = en curso, en producción = desplegado. Existing pr, head_sha and evidencia are reused, not duplicated. Renaming or removing is forbidden.",
   "identifier": "pilot_step",
   "schema": {
     "properties": {
       "estado": {
-        "title": "Estado",
-        "type": "string",
-        "enum": [
+        "_anadir_al_enum": [
           "pendiente",
-          "escribiendo",
           "RED",
-          "en revisión",
-          "fusionado",
-          "en producción",
           "atascado"
         ]
       },
       "dueno": {
         "title": "Dueño",
-        "type": "string"
-      },
-      "pr": {
-        "title": "PR",
-        "type": "string",
-        "format": "url"
-      },
-      "cabeza": {
-        "title": "Cabeza exacta (sha)",
         "type": "string"
       },
       "encargo_sha256": {
@@ -41,14 +26,6 @@
         "title": "Sesión de Factory (enlace)",
         "type": "string",
         "format": "url"
-      },
-      "evidencias": {
-        "title": "Evidencias",
-        "type": "array",
-        "items": {
-          "type": "string",
-          "format": "url"
-        }
       },
       "vigilancia_vence": {
         "title": "Vigilancia vence",

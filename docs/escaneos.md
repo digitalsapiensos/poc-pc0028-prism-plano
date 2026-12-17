@@ -10,3 +10,4 @@ the full JSON reports stay on the factory in `~/ejecuciones/pc0028-gitleaks/`.
 20261210T232244Z HEAD=07c1c32 gitleaks=8.30.1 history+tree clean, from a Claude Code cloud session (shallow clone, 2 commits); reports stay in that session's scratch directory, outside the repo.
 20261210T232305Z HEAD=07c1c32 gitleaks=8.30.1 full history (--all, 13 commits) clean, same session, after fetching the complete history.
 20261207T212813Z HEAD=a0f63b9 gitleaks=8.30.1 history+tree clean; reports /home/higini/ejecuciones/pc0028-gitleaks/20261207T212813Z-a0f63b9-{git,dir}.json
+20261217T021344Z HEAD=646d012 gitleaks=8.30.1 history+tree clean; reports /home/higini/ejecuciones/pc0028-gitleaks/20261217T021344Z-646d012-{git,dir}.json
